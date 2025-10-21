@@ -9,6 +9,10 @@ public class Penguin extends Aquatic{
         this.swimmingDepth=swimmingDepth;
     }
 
+    public void swim(){
+        System.out.println("panguin nage ");
+    }
+
     @Override
     public String toString(){
         return super.toString() + "\n swimmingDepth :"+swimmingDepth;

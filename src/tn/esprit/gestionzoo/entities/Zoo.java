@@ -6,12 +6,17 @@ public class Zoo {
     private String city;
     static final int NBR_CAGES = 25;
     private int nbrAnimals;
+    private Aquatic[] aquaticAnimals;
+    private int nbrAquaticAnimals;
+    static final int NBR_AQUATIC = 10;
 
     public Zoo(String name, String city) {
         this.name = name;
         this.city = city;
         this.animals = new Animal[NBR_CAGES];
         this.nbrAnimals = 0;
+        this.aquaticAnimals = new Aquatic[NBR_AQUATIC];
+        this.nbrAquaticAnimals = 0;
     }
 
     public void displayZoo(){
@@ -79,8 +84,56 @@ public class Zoo {
         }
     }
 
+    public void addAquaticAnimal(Aquatic aquatic) {
+        if (nbrAquaticAnimals >= NBR_AQUATIC) {
+            System.out.println("Impossible d'ajouter");
+            return;
+        }
+        aquaticAnimals[nbrAquaticAnimals] = aquatic;
+        nbrAquaticAnimals++;
+        System.out.println("Animal aquatic ajoutée");
+    }
+
+    public void dispalyAquaticAnimal(Aquatic aquatic) {
+        System.out.println(" les aquatiques ");
+        for (int i=0; i< nbrAquaticAnimals; i++){
+            aquaticAnimals[i].swim();
+        }
+    }
+
+    public float maxPenguinSwimmingDepth() {
+        float maxDepth = 0;
+        for (int i = 0; i < nbrAquaticAnimals; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                Penguin p = (Penguin) aquaticAnimals[i];
+                if (p.getSwimmingDepth() > maxDepth) {
+                    maxDepth = p.getSwimmingDepth();
+                }
+            }
+        }
+        return maxDepth;
+    }
+
+    public void displayNumberOfAquaticsByType(){
+        int dolphins = 0;
+        int penguins = 0;
+        for (int i=0; i< nbrAquaticAnimals; i++){
+            if (aquaticAnimals[i] instanceof Penguin) {
+                penguins++;
+            }
+            else if (aquaticAnimals[i] instanceof Dolphin) {
+                dolphins++;
+            }
+        }
+        System.out.println("Nombre de dauphins : " + dolphins);
+        System.out.println("Nombre de penguins : " + penguins);
+    }
+
+
+
     @Override
     public String toString(){
         return "tn.esprit.gestionzoo.entities.Zoo[name=" + name + ", city=" + city + ", nbrCages=" + NBR_CAGES + "]";
     }
+
 }
