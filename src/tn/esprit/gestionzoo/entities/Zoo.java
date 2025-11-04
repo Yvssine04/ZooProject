@@ -1,5 +1,7 @@
 package tn.esprit.gestionzoo.entities;
 
+import java.util.InvalidPropertiesFormatException;
+
 public class Zoo {
     private Animal[] animals;
     private String name;
@@ -25,18 +27,26 @@ public class Zoo {
         System.out.println("Nombre de cages :" + NBR_CAGES);
     }
 
-    public boolean addAnimal(Animal animal) {
+    public int getNbrAnimals() {
+        return nbrAnimals;
+    }
+
+
+    public void addAnimal(Animal animal) throws ZooFullException, InvalidAgeException {
         if (isZooFull()) {
-            System.out.println("Impossible d'ajouter " + animal.getName() + " : le zoo est plein !");
-            return false;
+            throw new ZooFullException("Le zoo est plein, impossible d'ajouter un nouvel animal.");
+        }
+
+        if( animal.getAge()<0){
+            throw new InvalidAgeException("Âge d’animal invalide : l’âge ne peut pas être négatif.");
         }
         if (searchAnimal(animal) != -1) {
             System.out.println("Impossible d'ajouter " + animal.getName() + " : animal déjà présent !");
-            return false;
+            return;
         }
         animals[nbrAnimals] = animal;
         nbrAnimals++;
-        return true;
+        System.out.println(animal.getName() + " ajouté avec succès !");
     }
 
     public boolean removeAnimal(Animal animal){

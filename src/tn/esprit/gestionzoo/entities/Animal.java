@@ -34,6 +34,10 @@ public class Animal {
         System.out.println("age negative");
     }
 
+    public int getAge(){
+        return age;
+    }
+
     @Override
     public String toString() {
         return "Animal{" +
